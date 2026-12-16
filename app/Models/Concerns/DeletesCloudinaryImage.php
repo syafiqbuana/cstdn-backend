@@ -9,9 +9,18 @@ trait DeletesCloudinaryImage
     protected static function bootDeletesCloudinaryImage(): void
     {
         static::deleting(static function (self $model): void {
-            if (filled($model->image_url)) {
-                CloudinaryHelper::delete($model->image_url);
+            $value = $model->{$model->cloudinaryImageAttribute()};
+
+            foreach (is_array($value) ? $value : [$value] as $url) {
+                if (filled($url)) {
+                    CloudinaryHelper::delete($url);
+                }
             }
         });
+    }
+
+    protected function cloudinaryImageAttribute(): string
+    {
+        return 'image_url';
     }
 }

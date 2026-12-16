@@ -2,8 +2,11 @@
 
 namespace App\Filament\Resources\Mentors\Schemas;
 
+use App\Enums\ClassesEnum;
 use App\Helpers\ImageField;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -14,17 +17,22 @@ class MentorForm
         return $schema
             ->components([
                 Section::make('Mentor Details')
-                    ->columns(2)
+                    ->columnSpanFull()
                     ->components([
+                        Grid::make()
+                            ->columns(2)
+                            ->components([
+
                         TextInput::make('fullname')
                             ->label('Full Name')
                             ->required()
                             ->maxLength(255),
 
-                        TextInput::make('class')
+                        Select::make('class')
                             ->label('Class')
                             ->required()
-                            ->maxLength(255),
+                            ->options(ClassesEnum::class)
+                            ->native(false),
 
                         TextInput::make('instagram_username')
                             ->label('Instagram Username')
@@ -33,6 +41,7 @@ class MentorForm
                             ->prefix('@'),
 
                         ImageField::make('image_url', 'cstdn/mentors', 'Photo'),
+                    ]),
                     ]),
             ]);
     }

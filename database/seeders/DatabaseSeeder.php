@@ -20,5 +20,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@example.com',
             'password' => bcrypt('password'),
         ]);
+
+        $this->call([
+            SiteSettingSeeder::class,
+            MemberSeeder::class,
+            MentorSeeder::class,
+        ]);
     }
 }

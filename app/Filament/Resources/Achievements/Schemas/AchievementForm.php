@@ -6,6 +6,7 @@ use App\Helpers\ImageField;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -16,8 +17,11 @@ class AchievementForm
         return $schema
             ->components([
                 Section::make('Achievement Details')
-                    ->columns(2)
+                    ->columnSpanFull()
                     ->components([
+                        Grid::make()
+                            ->columns(2)
+                            ->components([
                         TextInput::make('title')
                             ->label('Title')
                             ->required()
@@ -32,14 +36,12 @@ class AchievementForm
                                     ->toArray(),
                             )
                             ->searchable(),
-
                         ImageField::make('image_url', 'cstdn/achievements', 'Image'),
-
                         Textarea::make('description')
                             ->label('Description')
                             ->required()
-                            ->rows(4)
-                            ->columnSpanFull(),
+                            ->rows(4),
+                    ]),
                     ]),
             ]);
     }

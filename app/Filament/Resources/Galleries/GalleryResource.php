@@ -20,7 +20,7 @@ class GalleryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'gallery';
+    protected static ?string $recordTitleAttribute = 'title';
 
     public static function form(Schema $schema): Schema
     {
@@ -43,8 +43,6 @@ class GalleryResource extends Resource
     {
         return [
             'index' => ListGalleries::route('/'),
-            'create' => CreateGallery::route('/create'),
-            'edit' => EditGallery::route('/{record}/edit'),
         ];
     }
 }

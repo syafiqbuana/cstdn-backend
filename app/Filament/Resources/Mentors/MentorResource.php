@@ -43,8 +43,7 @@ class MentorResource extends Resource
     {
         return [
             'index' => ListMentors::route('/'),
-            'create' => CreateMentor::route('/create'),
-            'edit' => EditMentor::route('/{record}/edit'),
+        
         ];
     }
 }
