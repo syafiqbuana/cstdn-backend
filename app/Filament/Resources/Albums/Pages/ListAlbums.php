@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Filament\Resources\Galleries\Pages;
+namespace App\Filament\Resources\Albums\Pages;
 
-use App\Filament\Resources\Galleries\GalleryResource;
+use App\Filament\Resources\Albums\AlbumResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
-class ListGalleries extends ListRecords
+class ListAlbums extends ListRecords
 {
-    protected static string $resource = GalleryResource::class;
+    protected static string $resource = AlbumResource::class;
 
     protected function getHeaderActions(): array
     {
